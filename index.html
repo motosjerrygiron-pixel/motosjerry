@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fratelli - Motos, Taller y Lavado</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="../css/motos.css" />
+    <link rel="stylesheet" href="../css/terminos.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <img src="./images/jerry.png" style="width: 100px; height: 100px;" alt="">
+        <div class="logo">MOTOS JERRY</div>
+        <button class="menu-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>Menú</h2>
+        <button class="close-btn" onclick="closeSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <ul class="sidebar-menu">
+        <li>
+          <a href="#" onclick="showSection('home')" class="active"
+            ><i class="fas fa-home"></i>Home</a
+          >
+        </li>
+                <li>
+          <a href="#" onclick="showSection('motos')"
+            ><i class="fas fa-wrench"></i>Motos</a
+          >
+        </li>
+
+        <li>
+          <a href="#" onclick="showSection('taller')"
+            ><i class="fas fa-wrench"></i>Taller</a
+          >
+        </li>
+        <li>
+          <a href="#" onclick="showSection('lavado')"
+            ><i class="fas fa-shower"></i>Lavado</a
+          >
+        </li>
+        <li>
+          <a href="#" onclick="showSection('almacen')"
+            ><i class="fas fa-warehouse"></i>Almacén</a
+          >
+        </li>
+        <li>
+          <a href="#" onclick="showSection('terminos')"
+            ><i class="fas fa-file-alt"></i>Términos</a
+          >
+        </li>
+        <li>
+          <a href="#" onclick="showSection('nosotros')"
+            ><i class="fas fa-users"></i>Nosotros</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Home Section -->
+      <section id="home" class="section active">
+        <div class="hero">
+          <div class="hero-content">
+            <a
+              href="#"
+              style="margin-top: 350px"
+              class="cta-button"
+              onclick="showSection('motos')"
+              >Ver Motos</a
+            >
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card" onclick="showSection('motos')">
+            <div class="card-icon">
+              <i class="fas fa-motorcycle"></i>
+            </div>
+            <h3>Motos Fratelli</h3>
+            <p>
+              Descubre nuestra línea completa de motocicletas: Enduro,
+              Semiautomática, Sport y Scooter. Calidad italiana ensamblada en
+              Colombia. Motos Jerry Distribuidor Oficial FRATELLI Santander -
+              Colombia
+            </p>
+          </div>
+          <div class="card" onclick="showSection('taller')">
+            <div class="card-icon">
+              <i class="fas fa-tools"></i>
+            </div>
+            <h3>Taller Especializado</h3>
+            <p>
+              Servicio técnico para todas las marcas: Suzuki, Yamaha, AKT,
+              Honda, Fratelli, Pulsar y más. Técnicos certificados.
+            </p>
+          </div>
+          <div class="card" onclick="showSection('lavado')">
+            <div class="card-icon">
+              <i class="fas fa-shower"></i>
+            </div>
+            <h3>Lavado Premium</h3>
+            <p>
+              Servicio de lavado profesional para tu moto. Diferentes tipos de
+              lavado según las necesidades de tu vehículo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Motos Section -->
+      <!-- Taller Section -->
+      <section id="taller" class="section">
+        
+        <h2
+          style="
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+            font-size: 2.5rem;
+          "
+        >
+          Taller Especializado
+        </h2>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon">
+              <i class="fas fa-motorcycle"></i>
+            </div>
+            <h3>Todas las Marcas</h3>
+            <p>
+              Atendemos motocicletas Suzuki, Yamaha, AKT, Honda, Fratelli,
+              Pulsar y más. Servicio garantizado.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <h3>Técnicos Certificados</h3>
+            <p>
+              Personal especializado con experiencia en diagnóstico y reparación
+              de motocicletas.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h3>Servicio Rápido</h3>
+            <p>
+              Diagnóstico express y reparaciones eficientes para que vuelvas a
+              rodar pronto.
+            </p>
+          </div>
+        </div>
+
+        <!-- TALLER -->
+<div class="form-container">
+  <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--text-dark);">
+    Agendar Cita Taller
+  </h3>
+  <form id="formTaller">
+    <div class="form-group">
+      <label>Nombre Completo</label>
+      <input type="text" name="nombre" required />
+    </div>
+    <div class="form-group">
+      <label>Teléfono</label>
+      <input type="tel" name="telefono" required />
+    </div>
+    <div class="form-group">
+      <label>Marca de la Moto</label>
+      <select name="marca" required>
+        <option value="">Selecciona la marca</option>
+        <option value="Suzuki">Suzuki</option>
+        <option value="Yamaha">Yamaha</option>
+        <option value="AKT">AKT</option>
+        <option value="Honda">Honda</option>
+        <option value="Fratelli">Fratelli</option>
+        <option value="Pulsar">Pulsar</option>
+        <option value="Otra">Otra</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Descripción del Problema</label>
+      <textarea name="descripcion" rows="4" required></textarea>
+    </div>
+    <button type="submit" class="submit-btn">Agendar Cita</button>
+  </form>
+</div>
+      </section>
+      
+
+      <!-- Motos Section -->
+      <section id="motos" class="section">
+        <div class="container">
+      <header class="header">
+        <h2 style="color: white; font-size: xx-large">CATÁLOGO FRATELLI</h1>
+        <p>
+          Descubre nuestra línea completa de motocicletas diseñadas para moverte
+          con estilo, potencia y economía. Tecnología italiana ensamblada en
+          Colombia.
+        </p>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Todas</button>
+          <button class="filter-btn" data-filter="Scooter">Scooter</button>
+          <button class="filter-btn" data-filter="Sport">Sport</button>
+          <button class="filter-btn" data-filter="Urbana">Urbana</button>
+          <button class="filter-btn" data-filter="Enduro">Enduro</button>
+        </div>
+      </header>
+
+      <div class="loading" id="loading">
+        <i class="fas fa-spinner"></i>
+        Cargando motocicletas...
+      </div>
+
+      <div class="motos-grid" id="motosGrid">
+        <!-- Las cards se cargan dinámicamente desde el JSON -->
+      </div>
+      <!-- Modal para detalles -->
+    <div class="modal" id="motoModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Detalles de la Moto</h2>
+          <button class="modal-close" onclick="closeModal()">×</button>
+        </div>
+        <div class="modal-body" id="modalBody">
+          <!-- Contenido del modal se carga dinámicamente -->
+        </div>
+      </div>
+    </div>
+    <script src="./js/motos.js"></script>
+    <link rel="stylesheet" href="./css/moto.css">
+    </div>
+        <h2
+          style="
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+            font-size: 2.5rem;
+          "
+        >
+          Motos Fratelliii
+        </h2>
+
+
+        <div class="form-container">
+          <h3
+            style="
+              text-align: center;
+              margin-bottom: 1.5rem;
+              color: var(--text-dark);
+            "
+          >
+            Agendar Cita Taller
+          </h3>
+          <form>
+            <div class="form-group">
+              <label>Nombre Completo</label>
+              <input type="text" required />
+            </div>
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="tel" required />
+            </div>
+            <div class="form-group">
+              <label>Marca de la Moto</label>
+              <select required>
+                <option value="">Selecciona la marca</option>
+                <option value="suzuki">Suzuki</option>
+                <option value="yamaha">Yamaha</option>
+                <option value="akt">AKT</option>
+                <option value="honda">Honda</option>
+                <option value="fratelli">Fratelli</option>
+                <option value="pulsar">Pulsar</option>
+                <option value="otra">Otra</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Descripción del Problema</label>
+              <textarea rows="4" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Agendar Cita</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Lavado Section -->
+      <section id="lavado" class="section">
+        <h2
+          style="
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+            font-size: 2.5rem;
+          "
+        >
+          Servicio de Lavado
+        </h2>
+
+        <div class="terms-content">
+          <h3><i class="fas fa-info-circle"></i> Información Importante</h3>
+          <p>
+            A partir de la hora de este mensaje tienes 20 minutos para reclamar
+            tu motocicleta. El establecimiento brinda un servicio de seguridad
+            básico por 20 minutos después del lavado.
+          </p>
+
+          <h3>
+            <i class="fas fa-exclamation-triangle"></i> Términos del Servicio
+          </h3>
+          <ul>
+            <li>
+              No nos hacemos responsables si la moto no enciende después del
+              lavado.
+            </li>
+            <li>
+              Por favor, revise la moto antes de retirarla. Una vez salga del
+              establecimiento, no se aceptan reclamaciones.
+            </li>
+            <li>
+              Si desea presentar una PQR (Petición, Queja o Reclamo), hágalo con
+              educación y respeto.
+            </li>
+            <li>
+              El lavado tiene 24 horas de garantía únicamente por motivo de
+              lluvia.
+            </li>
+            <li>
+              Debe presentar la tarjeta de lavado al momento de pagar. En caso
+              de pérdida, tiene un costo de $5.000.
+            </li>
+          </ul>
+
+          <h3><i class="fas fa-clipboard-list"></i> Proceso de Ingreso</h3>
+          <ul>
+            <li>
+              Proporcione sus datos para ser informado cuando la moto esté
+              lista.
+            </li>
+            <li>
+              Realice una inspección de posibles daños antes de dejar su
+              motocicleta.
+            </li>
+            <li>
+              Un empleado le orientará sobre el lavado recomendado según el
+              estado de la moto.
+            </li>
+            <li>Usted podrá elegir el tipo de lavado que prefiera.</li>
+          </ul>
+        </div>
+
+        <!-- LAVADO -->
+<div class="form-container">
+  <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--text-dark);">
+    Reservar Lavado
+  </h3>
+  <form id="formLavado">
+    <div class="form-group">
+      <label>Nombre Completo</label>
+      <input type="text" name="nombre" required />
+    </div>
+    <div class="form-group">
+      <label>Teléfono</label>
+      <input type="tel" name="telefono" required />
+    </div>
+    <div class="form-group">
+      <label>Tipo de Lavado</label>
+      <select name="tipoLavado" required>
+        <option value="">Selecciona el tipo</option>
+        <option value="Lavado Básico">Lavado Básico</option>
+        <option value="Lavado Completo">Lavado Completo</option>
+        <option value="Lavado Premium">Lavado Premium</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Observaciones</label>
+      <textarea name="observaciones" rows="3" placeholder="Estado de la moto (grasa, barro, etc.)"></textarea>
+    </div>
+    <button type="submit" class="submit-btn">Reservar</button>
+  </form>
+</div>
+
+
+      </section>
+
+      <!-- Almacén Section -->
+      <section id="almacen" class="section">
+        <h2
+          style="
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+            font-size: 2.5rem;
+          "
+        >
+          Almacén de Repuestos
+        </h2>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon">
+              <i class="fas fa-cog"></i>
+            </div>
+            <h3>Repuestos Originales</h3>
+            <p>
+              Amplio stock de repuestos originales y compatibles para todas las
+              marcas de motocicletas.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <i class="fas fa-shipping-fast"></i>
+            </div>
+            <h3>Entrega Rápida</h3>
+            <p>
+              Disponibilidad inmediata de los repuestos más solicitados. Pedidos
+              especiales en tiempo récord.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Garantía Asegurada</h3>
+            <p>
+              Todos nuestros repuestos cuentan con garantía y respaldo técnico
+              especializado.
+            </p>
+          </div>
+        </div>
+
+        <!-- ALMACÉN -->
+
+
+<!-- ALMACÉN -->
+<div class="form-container">
+  <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--text-dark);">
+    Cotizar Repuesto
+  </h3>
+  <form id="formAlmacen">
+    <div class="form-group">
+      <label>Nombre Completo</label>
+      <input type="text" name="nombre" required />
+    </div>
+    <div class="form-group">
+      <label>Teléfono</label>
+      <input type="tel" name="telefono" required />
+    </div>
+    <div class="form-group">
+      <label>Marca de la Moto</label>
+      <input type="text" name="marca" required />
+    </div>
+    <div class="form-group">
+      <label>Modelo y Año</label>
+      <input type="text" name="modelo" required />
+    </div>
+    <div class="form-group">
+      <label>Repuesto Necesario</label>
+      <textarea name="repuesto" rows="3" required placeholder="Describa el repuesto"></textarea>
+    </div>
+    <button type="submit" class="submit-btn">Solicitar Cotización</button>
+  </form>
+</div>
+
+
+
+      </section>
+
+      <!-- Términos Section -->
+      <section id="terminos" class="section">
+        
+        <div class="container">
+            <h1>Términos y Condiciones</h1>
+            <p>Fratelli Motos - Venta y Servicios de Motocicletas</p>
+        </div>
+   
+
+    <div class="content">
+        <div class="container">
+            
+            <!-- Términos Generales -->
+            <div class="terms-section">
+                <h2 class="section-title">Términos Generales de Uso</h2>
+                <ul class="terms-list">
+                    <li>Al utilizar nuestros servicios, usted acepta estos términos y condiciones en su totalidad.</li>
+                    <li>Nos reservamos el derecho de modificar estos términos en cualquier momento sin previo aviso.</li>
+                    <li>Todos los clientes deben proporcionar información veraz y completa al solicitar nuestros servicios.</li>
+                    <li>El uso de nuestros servicios implica la aceptación de todas las políticas establecidas.</li>
+                </ul>
+            </div>
+
+            <!-- Venta de Motocicletas -->
+            <div class="terms-section">
+                <h2 class="section-title">Venta de Motocicletas</h2>
+                <ul class="terms-list">
+                    <li>Todos los precios están sujetos a cambios sin previo aviso según las condiciones del mercado.</li>
+                    <li>La disponibilidad de modelos está sujeta a stock existente.</li>
+                    <li>Las garantías se rigen según las especificaciones del fabricante.</li>
+                    <li>Los métodos de pago aceptados serán informados al momento de la compra.</li>
+                    <li>La entrega de la motocicleta está condicionada al pago total del valor acordado.</li>
+                </ul>
+            </div>
+
+            <!-- Servicio de Lavado -->
+            <div class="terms-section">
+                <h2 class="section-title">Servicio de Lavado de Motocicletas</h2>
+                
+                <div class="highlight-box">
+                    <h3>Ingreso de Motocicleta para Lavado</h3>
+                    <p>Procedimiento y responsabilidades al dejar su vehículo</p>
+                </div>
+
+                <ul class="terms-list">
+                    <li>Todo cliente debe proporcionar los datos solicitados para ser contactado cuando la moto esté lista.</li>
+                    <li>Una vez reciba el aviso, tendrá 20 minutos para recoger su motocicleta.</li>
+                    <li>Pasado el tiempo de espera, la responsabilidad será completamente del cliente.</li>
+                    <li>Antes de dejar su motocicleta, realice una inspección de posibles daños para evitar inconvenientes.</li>
+                    <li>Un empleado le orientará sobre el tipo de lavado recomendado según el estado de la moto.</li>
+                    <li>Usted podrá elegir libremente el tipo de lavado que desee.</li>
+                </ul>
+
+                <div class="warning">
+                    <strong>IMPORTANTE:</strong> Está prohibido dejar las llaves de la motocicleta. En caso excepcional de dejar la llave, debe presentar la tarjeta de propiedad para retirar el vehículo.
+                </div>
+            </div>
+
+            <!-- Limitaciones de Responsabilidad -->
+            <div class="terms-section">
+                <h2 class="section-title">Limitaciones de Responsabilidad</h2>
+                
+                <div class="highlight-box">
+                    <h3>Exclusiones de Garantía en Lavado</h3>
+                    <p>Elementos no cubiertos por nuestra responsabilidad</p>
+                </div>
+
+                <ul class="terms-list">
+                    <li><strong>Sistema Eléctrico:</strong> No nos responsabilizamos por daños en sistema eléctrico, bombillos, direccionales, exploradoras, pitos, tablero, comandos, CDI, bujía, farola, cargadores, tarjetas de memoria o reguladores.</li>
+                    <li><strong>Elementos Externos:</strong> No respondemos por tapas, pastas, direccionales, calcomanías, emblemas, rayones, farolas, pintura levantada, ni piezas deterioradas, sueltas, reconstruidas o de mala calidad.</li>
+                    <li><strong>Pertenencias Personales:</strong> No nos responsabilizamos por cascos ni pertenencias personales dejadas en el establecimiento.</li>
+                    <li><strong>Seguridad del Vehículo:</strong> No respondemos por pérdida de motocicletas. Recomendamos esperar su turno para vigilar su moto.</li>
+                    <li><strong>Funcionamiento Post-Lavado:</strong> No nos hacemos responsables si la moto no enciende después del lavado.</li>
+                </ul>
+            </div>
+
+            <!-- Condiciones de Entrega -->
+            <div class="terms-section">
+                <h2 class="section-title">Condiciones de Entrega y Retiro</h2>
+                
+                <div class="highlight-box">
+                    <h3>Tiempo de Gracia: 20 Minutos</h3>
+                    <p>Servicio de seguridad básico incluido después del lavado</p>
+                </div>
+
+                <ul class="terms-list">
+                    <li>A partir del aviso de finalización, tiene 20 minutos para reclamar su motocicleta.</li>
+                    <li>El establecimiento brinda servicio de seguridad básico por 20 minutos después del lavado.</li>
+                    <li>Por favor, revise la moto antes de retirarla del establecimiento.</li>
+                    <li>Una vez salga del establecimiento, no se aceptan reclamaciones.</li>
+                    <li>Debe presentar la tarjeta de lavado al momento de pagar.</li>
+                    <li>En caso de pérdida de la tarjeta, tiene un costo adicional de $5.000.</li>
+                    <li>Siempre solicite su factura de pago como comprobante del servicio.</li>
+                </ul>
+            </div>
+
+            <!-- Garantías -->
+            <div class="terms-section">
+                <h2 class="section-title">Garantías del Servicio</h2>
+                
+                <div class="highlight-box">
+                    <h3>Garantía de 24 Horas</h3>
+                    <p>Cobertura limitada por condiciones climáticas</p>
+                </div>
+
+                <ul class="terms-list">
+                    <li>El lavado tiene garantía de 24 horas únicamente por motivo de lluvia.</li>
+                    <li>La garantía no aplica para daños mecánicos o eléctricos.</li>
+                    <li>Para hacer efectiva la garantía, debe presentar la factura de pago.</li>
+                    <li>La garantía no cubre deterioro por uso normal del vehículo.</li>
+                </ul>
+            </div>
+
+            <!-- Política de PQR -->
+            <div class="terms-section">
+                <h2 class="section-title">Política de PQR</h2>
+                <ul class="terms-list">
+                    <li>Toda Petición, Queja o Reclamo debe presentarse con educación y respeto.</li>
+                    <li>No se atenderán clientes con mala conducta o malos modales.</li>
+                    <li>En caso de comportamiento inadecuado, el servicio será negado.</li>
+                    <li>Nos reservamos el derecho de admisión y permanencia en nuestras instalaciones.</li>
+                </ul>
+            </div>
+
+            <!-- Información de Contacto -->
+            <div class="contact-info">
+                <h3 style="color: #dc2626; margin-bottom: 1rem;">Información de Contacto</h3>
+                <p>Para más información sobre nuestros términos y condiciones, o para presentar una PQR, contáctenos:</p>
+                <p style="margin-top: 1rem;"><strong>Fratelli Motos</strong></p>
+                <p>Venta y Servicios de Motocicletas</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <p>&copy; 2025 Fratelli Motos - Motos Jeery. Todos los derechos reservados.</p>
+            <p style="margin-top: 0.5rem; opacity: 0.7;">Estos términos y condiciones fueron actualizados por última vez el 24 de agosto de 2025.</p>
+        </div>
+    </div>
+      </section>
+
+      <!-- Nosotros Section -->
+      <section id="nosotros" class="section">
+        <h2
+          style="
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+            font-size: 2.5rem;
+          "
+        >
+          Nosotros
+        </h2>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon">
+              <i class="fas fa-flag"></i>
+            </div>
+            <h3>Nuestra Historia</h3>
+            <p>
+              Motos Jerry - Distribuidor oficial de FRATELLI, marca italiana ensamblada en
+              Colombia. Comprometidos con la calidad y el servicio al cliente
+              desde nuestros inicios.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <i class="fas fa-target"></i>
+            </div>
+            <h3>Nuestra Misión</h3>
+            <p>
+              Brindar soluciones integrales de movilidad con productos de alta
+              calidad, servicio técnico especializado y atención personalizada.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <i class="fas fa-eye"></i>
+            </div>
+            <h3>Nuestra Visión</h3>
+            <p>
+              Ser la empresa líder en venta de motocicletas y servicios técnicos
+              en la región, reconocida por nuestra excelencia y compromiso.
+            </p>
+          </div>
+        </div>
+
+        <div class="terms-content">
+          <h3><i class="fas fa-users"></i> Nuestro Equipo</h3>
+          <p>
+            Contamos con un equipo de profesionales especializados en el sector
+            motociclístico, comprometidos con brindar el mejor servicio y
+            asesoría técnica a nuestros clientes.
+          </p>
+
+          <h3><i class="fas fa-award"></i> Nuestros Valores</h3>
+          <ul>
+            <li>
+              <strong>Calidad:</strong> Productos y servicios de la más alta
+              calidad.
+            </li>
+            <li>
+              <strong>Honestidad:</strong> Transparencia en todos nuestros
+              procesos.
+            </li>
+            <li>
+              <strong>Compromiso:</strong> Dedicación total con nuestros
+              clientes.
+            </li>
+            <li>
+              <strong>Innovación:</strong> Constante actualización tecnológica.
+            </li>
+            <li><strong>Respeto:</strong> Trato digno y profesional.</li>
+          </ul>
+
+          <h3><i class="fas fa-handshake"></i> Nuestros Servicios</h3>
+          <p>
+            Ofrecemos una gama completa de servicios para satisfacer todas las
+            necesidades de nuestros clientes:
+          </p>
+          <ul>
+            <li>Venta de motocicletas FRATELLI nuevas</li>
+            <li>Servicio técnico especializado para todas las marcas</li>
+            <li>Lavado profesional de motocicletas</li>
+            <li>Repuestos originales y accesorios</li>
+            <li>Asesoría técnica personalizada</li>
+            <li>Garantía y servicio postventa</li>
+          </ul>
+
+          <h3><i class="fas fa-map-marker-alt"></i> Ubicación</h3>
+          <p>
+            Visítanos en nuestra sede principal donde encontrarás todo lo que
+            necesitas para tu motocicleta. Contamos con instalaciones modernas y
+            un equipo dispuesto a atenderte.
+          </p>
+        </div>
+
+        <div class="form-container">
+          <h3
+            style="
+              text-align: center;
+              margin-bottom: 1.5rem;
+              color: var(--text-dark);
+            "
+          >
+            Contáctanos
+          </h3>
+          <form>
+            <div class="form-group">
+              <label>Nombre Completo</label>
+              <input type="text" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" required />
+            </div>
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="tel" required />
+            </div>
+            <div class="form-group">
+              <label>Asunto</label>
+              <select required>
+                <option value="">Selecciona un asunto</option>
+                <option value="ventas">Información de Ventas</option>
+                <option value="servicio">Servicio Técnico</option>
+                <option value="repuestos">Repuestos</option>
+                <option value="sugerencias">Sugerencias</option>
+                <option value="quejas">Quejas</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Mensaje</label>
+              <textarea rows="5" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Enviar Mensaje</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/573182246423" target="_blank" class="whatsapp-float">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/script.js"></script>
+  </body>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-info">
+        <p>
+          <i class="fas fa-phone"></i> Celular:
+          <a href="tel:+573182246423">318 2246 423</a>
+        </p>
+        <p><i class="fas fa-map-marker-alt"></i> Girón - Santander</p>
+        <p>Motos Jerry - Distribuidor autorizado de Motos Fratelli</p>
+        <p>Lavadero / Almacén / Servicio técnico</p>
+      </div>
+      <div class="footer-map">
+        <a
+          href="https://www.google.com/maps/place/Lavadero+%2F+Almacen+%2F+Servicio+t%C3%A9cnico+%2F+Moto+JERRY/@7.0556303,-73.1688277,1119m/data=!3m1!1e3!4m6!3m5!1s0x8e683fa744f21f2f:0xd59c36ea2ffd7bbc!8m2!3d7.0556303!4d-73.1662528!16s%2Fg%2F11v9z2y6bv?entry=ttu"
+          target="_blank"
+        >
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.841197315539!2d-73.1688277!3d7.0556303!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e683fa744f21f2f%3A0xd59c36ea2ffd7bbc!2sLavadero%20%2F%20Almacen%20%2F%20Servicio%20t%C3%A9cnico%20%2F%20Moto%20JERRY!5e0!3m2!1ses-419!2sco!4v1692388864702!5m2!1ses-419!2sco"
+            width="300"
+            height="200"
+            style="border: 0; border-radius: 10px; box-shadow: var(--shadow)"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          >
+          </iframe>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Motos Jerry Distribuido Oficial de Fratelli Motos - Todos los derechos reservados</p>
+    </div>
+  </footer>
+
+  <style>
+    .footer {
+      background: var(--gradient);
+      color: var(--text-light);
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-info {
+      flex: 1;
+      min-width: 250px;
+      margin-bottom: 1rem;
+    }
+
+    .footer-info p {
+      margin: 0.3rem 0;
+    }
+
+    .footer-info a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .footer-info a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-map {
+      flex: 1;
+      text-align: right;
+      min-width: 250px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 768px) {
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-map {
+        text-align: center;
+        margin-top: 1rem;
+      }
+    }
+  </style>
+</html>
